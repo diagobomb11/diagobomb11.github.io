@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>NQJS Studio · Small Games. Big Fun.</title>
-<meta name="description" content="NQJS Studio makes Rocket Rugby, You Will Fail, Garbage, Euchre, Word Switch, Soccer Juggling and Dealer's Choice: Home Poker for iPhone, iPad and Android. Small games, big fun.">
+<meta name="description" content="NQJS Studio makes Rocket Rugby, You Will Fail, Garbage, Euchre, Word Switch, Soccer Juggling, Tackle Box Sort and Dealer's Choice: Home Poker for iPhone, iPad and Android. Small games, big fun.">
 <meta name="theme-color" content="#0a0f1f">
 <meta property="og:type" content="website">
 <meta property="og:title" content="NQJS Studio · Small Games. Big Fun.">
@@ -125,7 +125,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--sky); outline-o
 
 /* ---------- Game picker strip ---------- */
 .picker { padding-block: 10px 30px; }
-.picker ul { list-style: none; margin: 0; padding: 4px 2px 10px; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 12px; }
+.picker ul { list-style: none; margin: 0; padding: 4px 2px 10px; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 10px; }
 .picker a { display: grid; justify-items: center; gap: 9px; padding: 16px 8px 14px; border-radius: 22px; text-decoration: none; color: var(--ink); font-weight: 700; font-size: .9rem; text-align: center; line-height: 1.2; background: var(--bg-2); border: 1px solid var(--line); transition: transform .2s ease, border-color .2s, background-color .2s; }
 .picker a:hover { transform: translateY(-4px); border-color: var(--c, var(--sky)); background: color-mix(in srgb, var(--c, var(--sky)) 12%, var(--bg-2)); }
 .picker img { width: 72px; height: 72px; border-radius: 18px; box-shadow: 0 10px 20px -10px #000; }
@@ -409,6 +409,7 @@ body {
 .g-euchre { --a: #2f62ff; --b: #13289a; --c: #ffd86b; --pattern: radial-gradient(circle at 20% 20%, rgba(255,255,255,.09) 1.2px, transparent 1.8px) 0 0/22px 22px; }
 .g-words  { --a: #4cc3ff; --b: #1e63e6; --c: #ffe03a; --pattern: radial-gradient(50% 60% at 15% 0%, rgba(255,255,255,.35), transparent 70%); }
 .g-soccer { --a: #12c2a0; --b: #08606e; --c: #ffcf26; --pattern: repeating-linear-gradient(90deg, transparent 0 70px, rgba(255,255,255,.07) 70px 140px); }
+.g-tackle { --a: #1aa3c9; --b: #0b4a6a; --c: #ffc93c; --pattern: radial-gradient(60% 70% at 85% 10%, rgba(255,255,255,.22), transparent 70%); }
 .g-poker  { --a: #e5163a; --b: #6b0a1c; --c: #ffcf3f; --pattern: radial-gradient(circle at 20% 20%, rgba(255,255,255,.09) 1.2px, transparent 1.8px) 0 0/22px 22px; }
 
 /* trailers on a bright band */
@@ -461,7 +462,7 @@ footer { border-top: 2px solid rgba(53,208,255,.35); background: #081238; }
 .art.wide .shot:first-child { grid-column: 1 / -1; transform: none; }
 .art.wide .shot:nth-child(2) { transform: none; }
 .art.wide .shot:hover { transform: translateY(-6px) scale(1.02); }
-.picker img { width: 92px; height: 92px; border-radius: 24px; }
+.picker img { width: 84px; height: 84px; border-radius: 22px; }
 .picker a { padding: 18px 8px 14px; }
 .hero .lede { font-size: clamp(1.25rem, 2.4vw, 1.55rem); }
 .stage .phone img { aspect-ratio: 540 / 802; }
@@ -560,6 +561,7 @@ footer { border-top: 2px solid rgba(53,208,255,.35); background: #081238; }
       <li><a href="#euchre" style="--c:#3d7bff"><img src="img/euchre-icon.jpg" alt="" width="256" height="256">Euchre</a></li>
       <li><a href="#word-switch" style="--c:#35c8ff"><img src="img/wordswitch-icon.jpg" alt="" width="152" height="152">Word Switch</a></li>
       <li><a href="#soccer-juggling" style="--c:#ffcf26"><img src="img/soccer-icon.jpg" alt="" width="256" height="256">Soccer Juggling</a></li>
+      <li><a href="#tackle-box-sort" style="--c:#ffc93c"><img src="img/tackle-icon.jpg" alt="" width="256" height="256">Tackle Box Sort</a></li>
       <li><a href="#poker" style="--c:#ff3b4e"><img src="img/poker-icon.webp" alt="" width="152" height="152">Home Poker</a></li>
     </ul>
   </nav>
@@ -660,6 +662,21 @@ footer { border-top: 2px solid rgba(53,208,255,.35); background: #081238; }
         </div>
         <div class="art"><figure class="shot"><img src="img/action/soccer-a.jpg" alt="Mission complete: juggling in the stadium" width="540" height="802" loading="lazy"></figure><figure class="shot"><img src="img/action/soccer-b.jpg" alt="Low-gravity juggling on the Moon" width="540" height="802" loading="lazy"></figure><figure class="shot"><img src="img/action/soccer-c.jpg" alt="Keeping it up on snowy Storm Peak" width="540" height="802" loading="lazy"></figure></div>
       </article>
+      <article class="spot g-tackle rv" id="tackle-box-sort">
+        <span class="ribbon">New</span>
+        <div class="info">
+          <img class="big-icon" src="img/tackle-icon.jpg" alt="Tackle Box Sort app icon" width="256" height="256" loading="lazy">
+          <p class="kind">Puzzle</p>
+          <h3>Tackle Box Sort<small>Lure Puzzle</small></h3>
+          <p class="tag">Sort the lures. Catch the fish.</p>
+          <div class="stores">
+            <span class="badge soon"><svg aria-hidden="true"><use href="#i-apple"/></svg><span><small>App Store</small><strong>Soon</strong></span></span>
+            <a class="badge" href="https://play.google.com/store/apps/details?id=com.NQJSGames.TackleBoxSort" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-play"/></svg><span><small>GET IT ON</small><strong>Google Play</strong></span></a>
+          </div>
+          <a class="trailer-btn" href="https://www.youtube.com/watch?v=3g2wYSqNZRg" target="_blank" rel="noopener" data-yt="3g2wYSqNZRg" data-title="Tackle Box Sort trailer"><svg aria-hidden="true"><use href="#i-tri"/></svg>Watch trailer</a>
+        </div>
+        <div class="art"><figure class="shot"><img src="img/action/tackle-line.jpg" alt="Sorting lures four in a row in a blue tackle box" width="540" height="802" loading="lazy"></figure><figure class="shot"><img src="img/action/tackle-square.jpg" alt="Sorting lures into four-square compartments in a green tackle box" width="540" height="802" loading="lazy"></figure><figure class="shot"><img src="img/action/tackle-a.jpg" alt="Sorted! A finished tackle box" width="540" height="802" loading="lazy"></figure></div>
+      </article>
       <article class="spot g-poker rv" id="poker">
         <span class="ribbon">New · 18+</span>
         <div class="info">
@@ -690,6 +707,7 @@ footer { border-top: 2px solid rgba(53,208,255,.35); background: #081238; }
       <a class="rv" href="https://www.youtube.com/watch?v=rjCD-EWtcu0" target="_blank" rel="noopener" data-yt="rjCD-EWtcu0" data-title="Garbage trailer" style="--c:#f0c24f"><img src="img/action/garbage-a.jpg" alt="" width="540" height="802" loading="lazy"><span class="play"><svg aria-hidden="true"><use href="#i-tri"/></svg></span><span class="cap"><b>Garbage</b></span></a>
       <a class="rv" href="https://www.youtube.com/watch?v=WwFDd6zKf_8" target="_blank" rel="noopener" data-yt="WwFDd6zKf_8" data-title="Euchre trailer" style="--c:#f2cd6b"><img src="img/action/euchre-b.jpg" alt="" width="540" height="802" loading="lazy"><span class="play"><svg aria-hidden="true"><use href="#i-tri"/></svg></span><span class="cap"><b>Euchre</b></span></a>
       <a class="rv" href="https://www.youtube.com/watch?v=TH0aQWligyI" target="_blank" rel="noopener" data-yt="TH0aQWligyI" data-title="Word Switch trailer" style="--c:#ffd23f"><img src="img/action/words-b.jpg" alt="" width="540" height="802" loading="lazy"><span class="play"><svg aria-hidden="true"><use href="#i-tri"/></svg></span><span class="cap"><b>Word Switch</b></span></a>
+      <a class="rv" href="https://www.youtube.com/watch?v=3g2wYSqNZRg" target="_blank" rel="noopener" data-yt="3g2wYSqNZRg" data-title="Tackle Box Sort trailer" style="--c:#ffc93c"><img src="img/action/tackle-a.jpg" alt="" width="540" height="802" loading="lazy"><span class="play"><svg aria-hidden="true"><use href="#i-tri"/></svg></span><span class="cap"><b>Tackle Box Sort</b></span></a>
       <a class="rv" href="https://www.youtube.com/watch?v=rYpqUvBNhjU" target="_blank" rel="noopener" data-yt="rYpqUvBNhjU" data-title="Dealer's Choice: Home Poker trailer" style="--c:#f5c542"><img src="img/action/poker-b.jpg" alt="" width="1200" height="594" loading="lazy"><span class="play"><svg aria-hidden="true"><use href="#i-tri"/></svg></span><span class="cap"><b>Home Poker</b></span></a>
     </div>
     <p class="yt-more rv"><a class="btn ghost" href="https://www.youtube.com/@NQJSstudio" target="_blank" rel="noopener"><svg aria-hidden="true" style="color:#ff4e45"><use href="#i-yt"/></svg>More on our YouTube channel</a> <a class="btn primary" href="https://www.youtube.com/@NQJSstudio?sub_confirmation=1" target="_blank" rel="noopener">Subscribe</a></p>
@@ -699,10 +717,6 @@ footer { border-top: 2px solid rgba(53,208,255,.35); background: #081238; }
   <section class="soon wrap" id="coming-soon" aria-labelledby="soon-h">
     <div class="sec-head rv"><h2 id="soon-h">Coming <em>soon</em></h2></div>
     <div class="soon-grid">
-      <div class="soon-card rv" style="--a:#0e5a7a;--b:#0a2a3f">
-        <div class="ico" aria-hidden="true"><svg viewBox="0 0 48 48"><path fill="#ffc93c" d="M6 18h36v20a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4z"/><path fill="#ff7a2f" d="M4 14a2 2 0 0 1 2-2h36a2 2 0 0 1 2 2v6H4z"/><path fill="#fff" d="M18 8h12v4h-3V10h-6v2h-3z"/><path fill="#35d0ff" d="M14 26c4-3 9-3 13 0-4 3-9 3-13 0zm13 0 4-3v6z"/></svg></div>
-        <div><h3>Tackle Box Sort</h3><p>Sort the lures. Catch the fish.</p><span class="when">In testing</span></div><div class="soon-shots"><img src="img/action/tackle-a.jpg" alt="Sorted! A finished tackle box" width="540" height="802" loading="lazy"><img src="img/action/tackle-line.jpg" alt="Sorting lures four in a row in a blue tackle box" width="540" height="802" loading="lazy"><img src="img/action/tackle-square.jpg" alt="Sorting lures into four-square compartments in a green tackle box" width="540" height="802" loading="lazy"></div>
-      </div>
       <div class="soon-card rv" style="--a:#1d3f8f;--b:#0a1633">
         <div class="ico" aria-hidden="true"><img src="img/weightstack-icon.jpg" alt="" width="56" height="56" style="width:56px;height:56px;border-radius:14px"></div>
         <div><h3>Weight Stack</h3><p>Stack the plates. Hit a perfect lift.</p><span class="when">Coming soon</span></div><div class="soon-shots"><img src="img/action/weightstack-a.jpg" alt="Stacking colorful weight plates onto racks in the Garage Gym" width="540" height="802" loading="lazy"><img src="img/action/weightstack-b.jpg" alt="Gold plate set in the Strongman Arena" width="540" height="802" loading="lazy"><img src="img/action/weightstack-c.jpg" alt="Perfect Lift! Three stars" width="540" height="802" loading="lazy"></div>
