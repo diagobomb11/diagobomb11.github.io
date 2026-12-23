@@ -10,7 +10,7 @@
 <meta property="og:title" content="NQJS Studio · Small Games. Big Fun.">
 <meta property="og:description" content="Quick challenges. Classic favorites. One more round. Mobile games for iPhone, iPad and Android.">
 <meta property="og:url" content="https://diagobomb11.github.io/">
-<meta property="og:image" content="https://diagobomb11.github.io/img/rugby-2.jpg">
+<meta property="og:image" content="https://diagobomb11.github.io/img/action/showdown-1.jpg">
 <link rel="preload" href="fonts/lilita-one.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* NQJS Studio — arcade-publisher look: deep navy base, each game gets its own color world. */
@@ -488,20 +488,60 @@ footer { border-top: 2px solid rgba(53,208,255,.35); background: #081238; }
   .info .trailer-btn { width: 100%; justify-content: center; }
   .picker img { width: 76px; height: 76px; border-radius: 20px; }
 }
-/* ---------- Showdown feature ---------- */
-.showdown { padding-block: 44px 10px; }
-.sd-card { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 34px; align-items: center; padding: 22px; border-radius: 28px; border: 3px solid rgba(255,255,255,.35); background: linear-gradient(110deg, #1f4fe0, #23307f 52%, #b8501a); box-shadow: 0 10px 0 rgba(0,0,0,.3), 0 0 50px rgba(53,208,255,.25); }
-.sd-card .reel { display: block; }
-.sd-card .reel a { aspect-ratio: 16 / 9; }
-.sd-card .reel a::after { display: none; }
-.sd-card .reel .play { top: auto; left: auto; right: 16px; bottom: 16px; margin: 0; }
-.sd-card h2 { font: 400 clamp(2.2rem, 4.6vw, 3.5rem)/1 var(--display); margin: 0 0 12px; color: #fff; text-shadow: 0 3px 0 rgba(0,0,0,.4); }
-.sd-card h2 .q { color: #8fdcff; } .sd-card h2 .s { color: #ffb657; } .sd-card h2 small { font-size: .55em; color: #ffd21f; }
-.sd-card p { color: #fff; font-size: 1.12rem; margin: 0 0 20px; }
+/* ---------- The Challenge: Quinto vs Squad ---------- */
+.challenge { position: relative; isolation: isolate; padding-block: 34px 46px; margin-top: 6px; }
+.challenge::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(100deg, #1b62f0 0%, #1450d6 22%, #0d1a55 42%, #0d1a55 58%, #cf5d10 78%, #f08226 100%); border-block: 4px solid #fff; }
+.ch-top { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: end; gap: 10px; }
+.ch-host { margin: 0; align-self: end; height: 300px; clip-path: inset(-80px -80px 0); display: flex; justify-content: center; }
+.ch-host img { width: auto; height: 360px; max-width: none; align-self: flex-start; filter: drop-shadow(0 10px 16px rgba(0,0,0,.4)); transform-origin: 50% 100%; transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+.ch-host.on img { transform: scale(1.07); }
+.ch-title { text-align: center; padding-bottom: 26px; }
+.ch-title h2 { font: 400 clamp(2.6rem, 6.4vw, 5rem)/.92 var(--display); margin: 0 0 14px; color: #fff; text-shadow: 0 3px 0 #0a1745, 0 6px 0 #0a1745, 0 14px 24px rgba(0,0,0,.45); }
+.ch-title h2 small { display: block; font-size: .42em; color: #ffd21f; margin-block: 4px; }
+.ch-title p { margin: 0 auto 14px; max-width: 30ch; text-wrap: balance; font-weight: 700; font-size: 1.12rem; color: #fff; text-shadow: 0 2px 6px rgba(0,0,0,.6); }
+.teams { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+.team { font: 400 1.12rem/1 var(--display); padding: 13px 18px; min-height: 46px; border-radius: 14px; cursor: pointer; color: #0a1745; background: var(--t); border: 3px solid #fff; box-shadow: 0 5px 0 rgba(0,0,0,.4); transition: transform .15s ease, box-shadow .15s ease; }
+.team:hover { transform: translateY(-2px); }
+.team:active, .team[aria-pressed="true"] { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0,0,0,.4); }
+.team[aria-pressed="true"] { background: #ffd21f; }
+.team-msg { min-height: 1.6em; margin-top: 12px !important; }
+.eps { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.ep { overflow: hidden; border-radius: 24px; background: #0d1a55; border: 4px solid #fff; box-shadow: 0 10px 0 rgba(0,0,0,.35), 0 24px 40px -18px rgba(0,0,0,.7); }
+.ep-vid { position: relative; display: block; aspect-ratio: 16 / 9; color: #fff; text-decoration: none; overflow: hidden; }
+.ep-vid img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+a.ep-vid:hover img { transform: scale(1.04); }
+.ep-vid .play { position: absolute; right: 14px; bottom: 14px; width: 62px; height: 62px; border-radius: 50%; display: grid; place-items: center; color: #1a1200; background: #ffd21f; border: 3px solid #fff; box-shadow: 0 0 0 7px rgba(255,210,31,.35); }
+.ep-vid .play svg { width: 24px; height: 24px; margin-left: 4px; }
+.ep-vid:focus-visible { outline-offset: -6px; }
+.ep-vid .drop { position: absolute; inset: auto 0 0; padding: 12px 16px; text-align: center; font: 400 1.25rem/1.15 var(--display); color: #0a1745; background: #ffd21f; }
+.ep-info { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 16px; align-items: center; padding: 16px 18px 18px; }
+.ep-info h3 { margin: 0; font: 400 1.55rem/1.05 var(--display); color: #fff; }
+.ep-info p { margin: 0; grid-column: 1; color: #dbe3ff; line-height: 1.4; }
+.ep-games { grid-column: 2; grid-row: 1 / span 2; display: flex; gap: 8px; }
+.ep-games img { width: 52px; height: 52px; border-radius: 14px; box-shadow: 0 0 0 2px #fff; transition: transform .2s ease; }
+.ep-games a:hover img { transform: translateY(-3px); }
+.picker { padding-top: 34px; }
+
+/* ---------- Game filter ---------- */
+.filter { display: flex; flex-wrap: wrap; gap: 10px; }
+.filter button { font: 800 .98rem/1 var(--body); padding: 13px 18px; min-height: 44px; border-radius: 999px; cursor: pointer; color: #fff; background: #12256b; border: 2px solid #6f8dff; }
+.filter button:hover { background: #1f3a9e; }
+.filter button[aria-pressed="true"] { color: #1a1200; background: #ffd21f; border-color: #fff; }
+.filter .lucky { color: #fff; background: #d6246e; border-color: #fff; }
+.filter .lucky:hover { background: #ee3a86; }
+.spot[hidden] { display: none; }
+.spot.picked { animation: picked 1.1s ease 2; }
+@keyframes picked { 50% { box-shadow: 0 0 0 10px #ffd21f, 0 0 70px #ffd21f; } }
+.bit { position: fixed; z-index: 80; width: 10px; height: 15px; pointer-events: none; }
+
 @media (max-width: 860px) {
-  .sd-card { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 14px 14px 22px; text-align: center; }
-  .sd-card .play { transform: scale(.8); }
+  .ch-top { grid-template-columns: 1fr 1fr; gap: 0; }
+  .ch-title { grid-column: 1 / -1; grid-row: 2; padding: 14px 0 22px; }
+  .ch-host { height: 190px; clip-path: inset(-40px 0 0); }
+  .ch-host img { width: auto; height: auto; max-width: 100%; max-height: 190px; align-self: flex-end; }
+  .eps { grid-template-columns: minmax(0, 1fr); gap: 26px; }
 }
+@media (max-width: 420px) { .ep-games img { width: 44px; height: 44px; border-radius: 12px; } .ep-games { gap: 6px; } .ep-info { padding-inline: 14px; gap: 6px 10px; } }
 </style>
 </head>
 <body>
@@ -527,6 +567,7 @@ footer { border-top: 2px solid rgba(53,208,255,.35); background: #081238; }
     </a>
     <ul>
       <li><a href="#games">Games</a></li>
+      <li><a href="#challenge">Challenge</a></li>
       <li class="hide-sm"><a href="#trailers">Trailers</a></li>
       <li class="hide-sm"><a href="#support">Support</a></li>
       <li><a class="cta" href="https://www.youtube.com/@NQJSstudio" target="_blank" rel="noopener">YouTube</a></li>
@@ -545,7 +586,7 @@ footer { border-top: 2px solid rgba(53,208,255,.35); background: #081238; }
         <p class="lede"><strong>Quick challenges. Classic favorites. One more round.</strong></p>
         <div class="hero-cta">
           <a class="btn primary" href="#games">Play our games</a>
-          <a class="btn ghost" href="#trailers"><svg aria-hidden="true"><use href="#i-tri"/></svg>Watch trailers</a>
+          <a class="btn ghost" href="#challenge"><svg aria-hidden="true"><use href="#i-tri"/></svg>Watch Quinto vs Squad</a>
         </div>
         <ul class="hero-facts">
           <li>Free to play</li>
@@ -567,6 +608,32 @@ footer { border-top: 2px solid rgba(53,208,255,.35); background: #081238; }
     </div>
   </section>
 
+  <!-- THE CHALLENGE -->
+  <section class="challenge" id="challenge" aria-labelledby="ch-h">
+    <div class="wrap">
+      <div class="ch-top">
+        <figure class="ch-host" data-host="quinto"><img src="img/quinto.webp" alt="Quinto, the athlete" width="640" height="640"></figure>
+        <div class="ch-title">
+          <h2 id="ch-h">Quinto <small>vs</small> Squad</h2>
+          <p>The athlete. The gamer. Three of our games per episode. Whose side are you on?</p>
+          <div class="teams"><button class="team" type="button" data-team="quinto" aria-pressed="false" style="--t:#8fdcff">Team Quinto</button><button class="team" type="button" data-team="squad" aria-pressed="false" style="--t:#ffb657">Team Squad</button></div>
+          <p class="team-msg" id="team-msg" role="status"></p>
+        </div>
+        <figure class="ch-host" data-host="squad"><img src="img/squad.webp" alt="Squad, the gamer" width="640" height="640"></figure>
+      </div>
+      <div class="eps">
+        <article class="ep">
+          <a class="ep-vid" href="https://www.youtube.com/watch?v=LygYEHnNMBs" target="_blank" rel="noopener" data-yt="LygYEHnNMBs" data-title="Quinto vs Squad, Episode 1" aria-label="Play Quinto vs Squad, Episode 1"><img src="img/action/showdown-1.jpg" alt="" width="1280" height="720"><span class="play"><svg aria-hidden="true"><use href="#i-tri"/></svg></span></a>
+          <div class="ep-info"><h3>Episode 1: The Showdown</h3><p>Weights, rugby and cards.</p><div class="ep-games"><a href="#weight-stack"><img src="img/weightstack-icon.jpg" alt="Play Weight Stack" width="256" height="256"></a><a href="#rocket-rugby"><img src="img/rugby-icon.jpg" alt="Play Rocket Rugby" width="256" height="256"></a><a href="#euchre"><img src="img/euchre-icon.jpg" alt="Play Euchre" width="256" height="256"></a></div></div>
+        </article>
+        <article class="ep">
+          <a class="ep-vid" id="ep2" href="https://www.youtube.com/@NQJSstudio" target="_blank" rel="noopener" data-drop="2026-12-24T17:00:00Z" data-id="" data-title="Quinto vs Squad, Episode 2" aria-label="Quinto vs Squad, Episode 2"><img src="img/action/showdown-2.jpg" alt="" width="1280" height="720"><span class="drop">Coming Christmas Eve</span></a>
+          <div class="ep-info"><h3>Episode 2: The Rematch</h3><p>Soccer on the Moon, lures and cards.</p><div class="ep-games"><a href="#soccer-juggling"><img src="img/soccer-icon.jpg" alt="Play Soccer Juggling" width="256" height="256"></a><a href="#tackle-box-sort"><img src="img/tackle-icon.jpg" alt="Play Tackle Box Sort" width="256" height="256"></a><a href="#garbage"><img src="img/garbage-icon.jpg" alt="Play Garbage" width="256" height="256"></a></div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <!-- PICKER -->
   <nav class="picker wrap" aria-label="Jump to a game">
     <ul>
@@ -582,24 +649,11 @@ footer { border-top: 2px solid rgba(53,208,255,.35); background: #081238; }
     </ul>
   </nav>
 
-  <!-- SHOWDOWN VIDEO -->
-  <section class="showdown wrap" id="showdown" aria-labelledby="sd-h">
-    <div class="sd-card rv">
-      <div class="reel">
-        <a href="https://www.youtube.com/watch?v=LygYEHnNMBs" target="_blank" rel="noopener" data-yt="LygYEHnNMBs" data-title="Quinto vs Squad: The NQJS Showdown, Episode 1" aria-label="Play Quinto vs Squad, Episode 1" style="--c:#ffd21f"><img src="img/action/showdown-1.jpg" alt="Quinto, the athlete, faces Squad, the gamer" width="1280" height="720"><span class="play"><svg aria-hidden="true"><use href="#i-tri"/></svg></span></a>
-      </div>
-      <div>
-        <h2 id="sd-h"><span class="q">Quinto</span> <small>vs</small> <span class="s">Squad</span></h2>
-        <p>The athlete takes on the gamer in Weight Stack, Rocket Rugby and Euchre. Three games, one minute, one winner.</p>
-        <a class="btn primary" href="https://www.youtube.com/watch?v=LygYEHnNMBs" target="_blank" rel="noopener" data-yt="LygYEHnNMBs" data-title="Quinto vs Squad: The NQJS Showdown, Episode 1">Watch the showdown</a>
-      </div>
-    </div>
-  </section>
-
   <!-- GAMES -->
   <section class="games wrap" id="games" aria-labelledby="games-h">
     <div class="sec-head rv">
       <h2 id="games-h">Pick your <em>game</em></h2>
+      <div class="filter" id="filter" role="group" aria-label="Filter games" hidden><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="sports" aria-pressed="false">Sports</button><button type="button" data-f="cards" aria-pressed="false">Cards</button><button type="button" data-f="puzzles" aria-pressed="false">Puzzles &amp; trivia</button><button type="button" class="lucky" id="lucky">Surprise me</button></div>
     </div>
 
     <div class="spots">
@@ -829,6 +883,61 @@ footer { border-top: 2px solid rgba(53,208,255,.35); background: #081238; }
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
     items.forEach(function (el) { io.observe(el); });
   } else { items.forEach(function (el) { el.classList.add('in'); }); }
+
+  // Episode 2 unlocks by itself at its premiere time
+  var ep = document.getElementById('ep2');
+  if (ep && ep.dataset.id && Date.now() >= Date.parse(ep.dataset.drop)) {
+    ep.href = 'https://www.youtube.com/watch?v=' + ep.dataset.id;
+    ep.setAttribute('data-yt', ep.dataset.id);
+    ep.setAttribute('aria-label', 'Play ' + ep.dataset.title);
+    ep.querySelector('.drop').outerHTML = '<span class="play"><svg aria-hidden="true"><use href="#i-tri"/></svg></span>';
+  }
+
+  // Pick a side (remembered on this device; counted without cookies)
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var teams = document.querySelectorAll('.team'), msg = document.getElementById('team-msg');
+  function side(t, fresh) {
+    teams.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.team === t)); });
+    document.querySelectorAll('.ch-host').forEach(function (f) {
+      var on = f.dataset.host === t; f.classList.toggle('on', on);
+      f.firstElementChild.src = 'img/' + f.dataset.host + (on ? '-win' : '') + '.webp';
+    });
+    msg.textContent = t === 'quinto' ? 'Never skip hand day.' : 'Good choice. He knows.';
+    if (!fresh) return;
+    try { localStorage.setItem('nqjs-team', t); } catch (e) {}
+    try { window.goatcounter.count({ path: 'team-' + t, title: 'Team ' + t, event: true }); } catch (e) {}
+    if (calm || !document.body.animate) return;
+    var r = document.querySelector('.team[data-team=' + t + ']').getBoundingClientRect();
+    for (var i = 0; i < 36; i++) {
+      var s = document.createElement('span'); s.className = 'bit';
+      s.style.cssText = 'left:' + (r.left + r.width / 2) + 'px;top:' + r.top + 'px;background:' + ['#8fdcff', '#ffb657', '#ffd21f', '#fff'][i % 4];
+      document.body.appendChild(s);
+      var x = (Math.random() - .5) * 460, y = -90 - Math.random() * 240;
+      s.animate([{ transform: 'none' }, { transform: 'translate(' + x * .7 + 'px,' + y + 'px) rotate(300deg)', offset: .4, easing: 'ease-in' }, { transform: 'translate(' + x + 'px,320px) rotate(800deg)', opacity: 0 }], { duration: 1500 + Math.random() * 600, easing: 'ease-out' }).onfinish = function () { this.effect.target.remove(); };
+    }
+  }
+  teams.forEach(function (b) { b.addEventListener('click', function () { side(b.dataset.team, true); }); });
+  try { var mine = localStorage.getItem('nqjs-team'); if (mine === 'quinto' || mine === 'squad') side(mine, false); } catch (e) {}
+
+  // Filter games, or let us pick one
+  var KIND = { 'rocket-rugby': 'sports', 'soccer-juggling': 'sports', garbage: 'cards', euchre: 'cards', poker: 'cards' };
+  var spots = [].slice.call(document.querySelectorAll('.spot')), bar = document.getElementById('filter');
+  bar.hidden = false;
+  function only(f) {
+    bar.querySelectorAll('[data-f]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.f === f)); });
+    spots.forEach(function (s) { s.hidden = f !== 'all' && (KIND[s.id] || 'puzzles') !== f; if (f !== 'all') s.classList.add('in'); });
+  }
+  bar.querySelectorAll('[data-f]').forEach(function (b) { b.addEventListener('click', function () { only(b.dataset.f); }); });
+  document.querySelectorAll('.picker a, .ep-games a').forEach(function (a) { a.addEventListener('click', function () { only('all'); }); });
+  var last = -1;
+  document.getElementById('lucky').addEventListener('click', function () {
+    only('all');
+    var pool = spots.filter(function (s, i) { return s.id !== 'poker' && i !== last; });
+    var s = pool[Math.floor(Math.random() * pool.length)]; last = spots.indexOf(s);
+    spots.forEach(function (o) { o.classList.remove('picked'); }); s.classList.add('in');
+    s.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' });
+    setTimeout(function () { s.classList.add('picked'); }, 60);
+  });
 
   // Trailers play in a pop-up; without JS (or without <dialog>) the links open YouTube.
   var dlg = document.getElementById('vid');
