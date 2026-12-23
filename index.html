@@ -488,6 +488,20 @@ footer { border-top: 2px solid rgba(53,208,255,.35); background: #081238; }
   .info .trailer-btn { width: 100%; justify-content: center; }
   .picker img { width: 76px; height: 76px; border-radius: 20px; }
 }
+/* ---------- Showdown feature ---------- */
+.showdown { padding-block: 44px 10px; }
+.sd-card { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 34px; align-items: center; padding: 22px; border-radius: 28px; border: 3px solid rgba(255,255,255,.35); background: linear-gradient(110deg, #1f4fe0, #23307f 52%, #b8501a); box-shadow: 0 10px 0 rgba(0,0,0,.3), 0 0 50px rgba(53,208,255,.25); }
+.sd-card .reel { display: block; }
+.sd-card .reel a { aspect-ratio: 16 / 9; }
+.sd-card .reel a::after { display: none; }
+.sd-card .reel .play { top: auto; left: auto; right: 16px; bottom: 16px; margin: 0; }
+.sd-card h2 { font: 400 clamp(2.2rem, 4.6vw, 3.5rem)/1 var(--display); margin: 0 0 12px; color: #fff; text-shadow: 0 3px 0 rgba(0,0,0,.4); }
+.sd-card h2 .q { color: #8fdcff; } .sd-card h2 .s { color: #ffb657; } .sd-card h2 small { font-size: .55em; color: #ffd21f; }
+.sd-card p { color: #fff; font-size: 1.12rem; margin: 0 0 20px; }
+@media (max-width: 860px) {
+  .sd-card { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 14px 14px 22px; text-align: center; }
+  .sd-card .play { transform: scale(.8); }
+}
 </style>
 </head>
 <body>
@@ -567,6 +581,20 @@ footer { border-top: 2px solid rgba(53,208,255,.35); background: #081238; }
       <li><a href="#poker" style="--c:#ff3b4e"><img src="img/poker-icon.webp" alt="" width="152" height="152">Home Poker</a></li>
     </ul>
   </nav>
+
+  <!-- SHOWDOWN VIDEO -->
+  <section class="showdown wrap" id="showdown" aria-labelledby="sd-h">
+    <div class="sd-card rv">
+      <div class="reel">
+        <a href="https://www.youtube.com/watch?v=LygYEHnNMBs" target="_blank" rel="noopener" data-yt="LygYEHnNMBs" data-title="Quinto vs Squad: The NQJS Showdown, Episode 1" aria-label="Play Quinto vs Squad, Episode 1" style="--c:#ffd21f"><img src="img/action/showdown-1.jpg" alt="Quinto, the athlete, faces Squad, the gamer" width="1280" height="720"><span class="play"><svg aria-hidden="true"><use href="#i-tri"/></svg></span></a>
+      </div>
+      <div>
+        <h2 id="sd-h"><span class="q">Quinto</span> <small>vs</small> <span class="s">Squad</span></h2>
+        <p>The athlete takes on the gamer in Weight Stack, Rocket Rugby and Euchre. Three games, one minute, one winner.</p>
+        <a class="btn primary" href="https://www.youtube.com/watch?v=LygYEHnNMBs" target="_blank" rel="noopener" data-yt="LygYEHnNMBs" data-title="Quinto vs Squad: The NQJS Showdown, Episode 1">Watch the showdown</a>
+      </div>
+    </div>
+  </section>
 
   <!-- GAMES -->
   <section class="games wrap" id="games" aria-labelledby="games-h">
