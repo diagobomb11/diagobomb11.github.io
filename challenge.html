@@ -75,15 +75,29 @@ h=u(h^h>>>15);if((h&16383)!==check)return null;
 let at=0;const nx=n=>{const v=get(at,n);at+=n;return v};
 if(nx(1)!==0)return null;
 const o={game:nx(3),isResult:!!nx(1),seed:nx(14),mode:nx(8),boosts:!!nx(1),score:nx(20),player:nx(4),playerLevel:nx(4)};
-if(o.game>2)return null;
+if(o.game>6)return null;
 let n='';for(let i=0;i<10;i++){const v=nx(5);if(v>27)return null;if(v)n+=v===27?' ':String.fromCharCode(64+v)}
 o.name=n.toLowerCase().replace(/\b[a-z]/g,x=>x.toUpperCase());
 return o}
 const SOCCER=['Academy','Stadium','Street','Neon Arena','Moon','Storm Peak'];
+// Must match DuelGames.cs in Rocket Rugby.
+function rugby(o){
+const L=['Rookie','Club','Pro'],m=o.mode,n=o.score.toLocaleString('en-US');
+if(m>=16&&m<208){const k=(m-16)%48;return{how:[['Goal Kick','Bullseye','Box Kick','Kick & Chase'][(m-16)/48|0],L[k>>4],5*((k>>2&3)+1)+' kicks',['clear','rain','snow','windy'][k&3]].join(', '),score:n+(o.score===1?' point':' points')}}
+if(m>=208&&m<240)return{how:'100 Meter Try, '+[5,10,22,40,50,60,78,100][(m-208)>>2]+' m, '+['easy','medium','hard','extreme'][m&3],score:o.score>=900001?'Try in '+((1e6-o.score)/100).toFixed(2)+' s':n+' m'};
+return{how:'Endless Try, '+(L[m-1]||'Rookie'),score:n+' m'}}
+// Must match HouseRules in FarkleRules.cs of both Farkle games. open: which part of the mode means "500 to open".
+function farkle(open){return{
+how:o=>{const m=o.mode-1,n=(m&3)+1;return(m&4?'Race to '+(n*5000).toLocaleString('en-US'):n*5+' rounds')+(m&open?', 500 to open':'')},
+score:o=>o.score>=1048575?'No finish':o.score>=500000?((o.score-500000+1023)/1024|0)+' rounds':o.score.toLocaleString('en-US')+' points'}}
 const GAMES=[
-{name:'Rocket Rugby',a:'#1fb04d',b:'#073f1b',icon:'rugby',how:o=>'Endless Try, '+(['','Rookie','Club','Pro'][o.mode]||'Rookie'),score:o=>o.score.toLocaleString('en-US')+' m',play:'com.nico.rocketrugby',ios:'6804029828',same:'the same course'},
+{name:'Rocket Rugby',a:'#1fb04d',b:'#073f1b',icon:'rugby',how:o=>rugby(o).how,score:o=>rugby(o).score,play:'com.nico.rocketrugby',ios:'6804029828',same:'the same challenge'},
 {name:'Soccer Juggling',a:'#1f8fe0',b:'#0b2f6b',icon:'soccer',how:o=>(SOCCER[o.mode>>1]||'Academy')+', '+(o.mode&1?'Hard':'Easy'),score:o=>o.score.toLocaleString('en-US')+' points',play:'com.nqjs.soccerjugglingtrickmaster',ios:'6831280772',same:'the same world'},
-{name:'Weight Stack',a:'#5a3bd0',b:'#1c1450',icon:'weightstack',how:o=>'Level '+o.mode,score:o=>o.score>=1048575?'No finish':o.score+' moves',play:'com.NQJSGames.WeightStack',ios:'6837361334',same:'the same puzzle'}];
+{name:'Weight Stack',a:'#5a3bd0',b:'#1c1450',icon:'weightstack',how:o=>'Level '+o.mode,score:o=>o.score>=1048575?'No finish':o.score+' moves',play:'com.NQJSGames.WeightStack',ios:'6837361334',same:'the same puzzle'},
+{name:'Tackle Box Sort',a:'#1a8f8a',b:'#0b3a44',icon:'tackle',how:o=>'Level '+o.mode,score:o=>o.score>=1048575?'No finish':o.score+' moves',play:'com.NQJSGames.TackleBoxSort',ios:'6836024713',same:'the same puzzle'},
+{name:'You Will Fail',a:'#c41e3a',b:'#2a0710',icon:'fail',how:o=>['Logic','Trivia','Reading','All mixed'][o.mode-1>>1]+', '+((o.mode-1&1)?10:6)+' questions',score:o=>(o.score/1e4|0)+' of '+((o.mode-1&1)?10:6)+' right',play:'com.Nico.youwillfail',ios:'6804033648',same:'the same questions'},
+{name:'Flip or Farkle?',a:'#e06a12',b:'#12204f',icon:'farkle',...farkle(64),play:'com.NQJSGames.FlipOrFarkle',ios:'',same:'the same cards'},
+{name:'Farkle Shake',a:'#f07a1c',b:'#0d1c5c',icon:'farkleshake',...farkle(8),play:'com.NQJSGames.FarkleDice',ios:'',same:'the same rolls'}];
 const $=i=>document.getElementById(i);
 function show(raw){
 const o=readCode(raw);
@@ -97,7 +111,7 @@ $('score').textContent=g.score(o);$('score').hidden=false;
 $('rules').textContent=o.isResult?'Copy the code and paste it in the game to see who won.':g.how(o)+', '+(o.boosts?'boosts allowed':'no boosts')+'. You get '+g.same+' and one try.';
 $('code').value=code;$('has').hidden=false;
 $('play').href='https://play.google.com/store/apps/details?id='+g.play+'&referrer='+encodeURIComponent('utm_source=challenge&utm_medium=friend');
-$('ios').href='https://apps.apple.com/us/app/id'+g.ios;
+$('ios').hidden=!g.ios;if(!g.ios)$('ios').style.display='none';$('ios').href='https://apps.apple.com/us/app/id'+g.ios;
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(code)}catch(e){$('code').focus();$('code').select();document.execCommand('copy')}$('copy').textContent='Copied! Now open the game'};
 }
 if(typeof document!=='undefined')show(new URLSearchParams(location.search).get('c')||'');
